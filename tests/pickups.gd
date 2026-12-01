@@ -27,6 +27,8 @@ func _run() -> void:
 			scene._close_tutorial()
 		scene._set_action_enabled(false)
 		var player: CharacterBody2D = scene.player
+		var time_bonuses: Array[float] = []
+		player.time_bonus_requested.connect(func(seconds: float) -> void: time_bonuses.append(seconds))
 		var items: Array[Node] = []
 		for child in scene.get_node("Escenario").get_children():
 			if child.get_script() == preload("res://scripts/recogible.gd"):
@@ -38,7 +40,8 @@ func _run() -> void:
 			var old_health: int = player.health
 			var old_cans: int = player.cans
 			var old_pans: int = player.pans
-			var old_time: float = scene.remaining
+			var old_torches: int = player.torches
+			var previous_bonuses := time_bonuses.size()
 			player.global_position = item.global_position
 			for step in range(3):
 				await physics_frame
@@ -46,10 +49,14 @@ func _run() -> void:
 			assert(is_instance_valid(item) and item.collected and not item.visible, "%s at %s did not collect in level %d" % [kind, player.position, number])
 			assert(item.respawn_seconds == 5.0)
 			match kind:
-				"can": assert(player.cans == old_cans + 1)
-				"pan": assert(player.pans == old_pans + 1)
+				"can": assert(player.cans - old_cans in [1, 2, 3])
+				"pan": assert(player.pans - old_pans in [1, 2, 3])
 				"butter": assert(player.health == mini(100, old_health + 25))
-				"clock": assert(scene.remaining >= old_time + 9.9)
+				"clock": assert(time_bonuses.size() == previous_bonuses + 1 and time_bonuses[-1] == 10.0)
+				"torch":
+					assert(number == 3 and player.torches == old_torches + 1 and not item.respawns)
+					item._process(10.0)
+					assert(item.collected and not item.visible, "A torch was replenished")
 		player.global_position = Vector2(-1000, -1000)
 		items[0].respawn_remaining = 5.0
 		items[0]._process(4.9)

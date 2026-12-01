@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="140" viewBox="0 0 72 140">
+  <defs>
+    <linearGradient id="wood" x2="1" y2="0">
+      <stop stop-color="#372218"/>
+      <stop offset=".48" stop-color="#9b5c36"/>
+      <stop offset="1" stop-color="#54301e"/>
+    </linearGradient>
+    <linearGradient id="fire" x1="0" y1="1" x2="0" y2="0">
+      <stop stop-color="#f7bc48"/>
+      <stop offset=".53" stop-color="#f78532"/>
+      <stop offset="1" stop-color="#ef5124"/>
+    </linearGradient>
+  </defs>
+  <path d="M29 68h15l-4 65-6 4-5-5z" fill="url(#wood)" stroke="#352319" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M23 57h26l-4 24q-9 5-18 0z" fill="#563225" stroke="#34201a" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M25 64l21 5m-20 1 19 5m-18 1 17 5" fill="none" stroke="#d59a58" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M36 67C17 66 14 53 21 42c5-8 6-12 5-19 6 4 8 8 8 12 8-9 9-20 5-30 18 11 22 24 15 37 5-3 7-6 8-11 4 19-5 34-26 36z" fill="url(#fire)" stroke="#a33b24" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M36 64c-10-2-13-10-8-17 0 6 3 7 5 8 7-5 10-12 9-19 11 9 9 26-6 28z" fill="#ffeb96"/>
+  <path d="M44 21l6-9m7 12 5-5M18 30l-4-5" stroke="#ffb950" stroke-width="2.7" stroke-linecap="round"/>
+</svg>

@@ -1,6 +1,6 @@
 extends "res://scripts/nivel_base.gd"
 
-const LEVEL_TIME := 120.0
+const LEVEL_TIME := 60.0
 
 var fire_glow: Polygon2D
 
@@ -8,13 +8,6 @@ var fire_glow: Polygon2D
 func _ready() -> void:
 	remaining = LEVEL_TIME
 	fire_glow = $Escenario/ResplandorFogata
-	for child in get_children():
-		if child is CharacterBody2D and child != player:
-			var enemy := child as CharacterBody2D
-			var route: Array[Vector2] = [enemy.position, enemy.position + Vector2(65, 60)]
-			enemy.set("target", player)
-			enemy.set("patrol_points", route)
-			enemies.append(enemy)
 	super._ready()
 
 

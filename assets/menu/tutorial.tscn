@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/menu/tema_menu.tres" id="theme"]
+
+[node name="Tutorial" type="ColorRect"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.065, 0.052, 0.046, 0.82)
+theme = ExtResource("theme")
+
+[node name="PanelCentral" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -355.0
+offset_top = -297.0
+offset_right = 355.0
+offset_bottom = 297.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"MenuPanel"
+mouse_filter = 2
+
+[node name="Caja" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -311.0
+offset_top = -264.0
+offset_right = 311.0
+offset_bottom = 264.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Titulo" type="Label" parent="Caja"]
+layout_mode = 2
+theme_type_variation = &"MenuHeading"
+text = "Aprende a escapar"
+horizontal_alignment = 1
+
+[node name="Controles" type="GridContainer" parent="Caja"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 7
+
+[node name="Tecla0" type="Label" parent="Caja/Controles"]
+layout_mode = 2
+theme_type_variation = &"MenuHint"
+text = "WASD · Flechas"
+custom_minimum_size = Vector2(154, 0)
+
+[node name="Accion0" type="Label" parent="Caja/Controles"]
+layout_mode = 2
+theme_type_variation = &"MenuBody"
+text = "Moverte"
+size_flags_horizontal = 3
+
+[node name="Tecla1" type="Label" parent="Caja/Controles"]
+layout_mode = 2
+theme_type_variation = &"MenuHint"
+text = "Shift"
+custom_minimum_size = Vector2(154, 0)
+
+[node name="Accion1" type="Label" parent="Caja/Controles"]
+layout_mode = 2
+theme_type_variation = &"MenuBody"
+text = "Correr"
+size_flags_horizontal = 3
+
+[node name="Tecla2" type="Label" parent="Caja/Controles"]
+layout_mode = 2
+theme_type_variation = &"MenuHint"
+text = "Espacio · J"
+custom_minimum_size = Vector2(154, 0)
+
+[node name="Accion2" type="Label" parent="Caja/Controles"]
+layout_mode = 2
+theme_type_variation = &"MenuBody"
+text = "Lanzar con autoapuntado"
+size_flags_horizontal = 3
+
+[node name="Tecla3" type="Label" parent="Caja/Controles"]
+layout_mode = 2
+theme_type_variation = &"MenuHint"
+text = "Q"
+custom_minimum_size = Vector2(154, 0)
+
+[node name="Accion3" type="Label" parent="Caja/Controles"]
+layout_mode = 2
+theme_type_variation = &"MenuBody"
+text = "Cambiar de arma"
+size_flags_horizontal = 3
+
+[node name="Tecla4" type="Label" parent="Caja/Controles"]
+layout_mode = 2
+theme_type_variation = &"MenuHint"
+text = "K"
+custom_minimum_size = Vector2(154, 0)
+
+[node name="Accion4" type="Label" parent="Caja/Controles"]
+layout_mode = 2
+theme_type_variation = &"MenuBody"
+text = "Saltar y subir a cajas de huevos"
+size_flags_horizontal = 3
+
+[node name="Tecla5" type="Label" parent="Caja/Controles"]
+layout_mode = 2
+theme_type_variation = &"MenuHint"
+text = "L"
+custom_minimum_size = Vector2(154, 0)
+
+[node name="Accion5" type="Label" parent="Caja/Controles"]
+layout_mode = 2
+theme_type_variation = &"MenuBody"
+text = "Esquivar"
+size_flags_horizontal = 3
+
+[node name="Tecla6" type="Label" parent="Caja/Controles"]
+layout_mode = 2
+theme_type_variation = &"MenuHint"
+text = "Mantén H"
+custom_minimum_size = Vector2(154, 0)
+
+[node name="Accion6" type="Label" parent="Caja/Controles"]
+layout_mode = 2
+theme_type_variation = &"MenuBody"
+text = "Esconderte bajo una mesa marcada"
+size_flags_horizontal = 3
+
+[node name="Reglas" type="Label" parent="Caja"]
+layout_mode = 2
+theme_type_variation = &"MenuBody"
+text = "Escapa por la salida o vence a los enemigos. Las latas y cacerolas infligen 50 de daño, o 100 con un crítico. La mantequilla cura y el reloj añade tiempo."
+autowrap_mode = 3
+
+[node name="Empezar" type="Button" parent="Caja"]
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Empezar"
+custom_minimum_size = Vector2(0, 54)

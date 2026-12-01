@@ -1,0 +1,367 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://assets/menu/fuentes/dm_serif_text.ttf" id="serif"]
+[ext_resource type="FontFile" path="res://assets/menu/fuentes/dm_sans.ttf" id="sans"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 30.0
+content_margin_top = 26.0
+content_margin_right = 30.0
+content_margin_bottom = 26.0
+bg_color = Color(0.1294, 0.098, 0.0824, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6039, 0.4353, 0.2745, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_left = 20
+corner_radius_bottom_right = 20
+shadow_color = Color(0.0392, 0.0314, 0.0275, 0.72)
+shadow_size = 18
+shadow_offset = Vector2(0, 9)
+anti_aliasing_size = 1.4
+
+[sub_resource type="StyleBoxFlat" id="button"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1882, 0.1451, 0.1176, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4588, 0.3451, 0.2157, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+anti_aliasing_size = 1.4
+
+[sub_resource type="StyleBoxFlat" id="button_hover"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2902, 0.2078, 0.149, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7882, 0.5686, 0.3333, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+anti_aliasing_size = 1.4
+
+[sub_resource type="StyleBoxFlat" id="button_pressed"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1412, 0.1098, 0.0863, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8549, 0.6353, 0.3804, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+anti_aliasing_size = 1.4
+
+[sub_resource type="StyleBoxFlat" id="confirm"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.898, 0.6824, 0.4039, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8314, 0.5961, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+anti_aliasing_size = 1.4
+
+[sub_resource type="StyleBoxFlat" id="confirm_hover"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.949, 0.7569, 0.5059, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8784, 0.6588, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+anti_aliasing_size = 1.4
+
+[sub_resource type="StyleBoxFlat" id="confirm_pressed"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.7961, 0.5569, 0.3098, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9451, 0.7255, 0.4667, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+anti_aliasing_size = 1.4
+
+[sub_resource type="StyleBoxFlat" id="card"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1373, 0.1098, 0.0941, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5529, 0.4118, 0.2824, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+anti_aliasing_size = 1.4
+
+[sub_resource type="StyleBoxFlat" id="card_hover"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.2471, 0.1843, 0.1412, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.851, 0.6471, 0.4157, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+anti_aliasing_size = 1.4
+
+[sub_resource type="StyleBoxFlat" id="card_pressed"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.3216, 0.2392, 0.1804, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9529, 0.7765, 0.5294, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+anti_aliasing_size = 1.4
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+draw_center = false
+border_width_left = 2
+expand_margin_left = 3.0
+border_width_top = 2
+expand_margin_top = 3.0
+border_width_right = 2
+expand_margin_right = 3.0
+border_width_bottom = 2
+expand_margin_bottom = 3.0
+border_color = Color(0.9686, 0.7765, 0.5176, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_left = 11
+corner_radius_bottom_right = 11
+anti_aliasing_size = 1.4
+
+[sub_resource type="StyleBoxFlat" id="focus_card"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+draw_center = false
+border_width_left = 2
+expand_margin_left = 4.0
+border_width_top = 2
+expand_margin_top = 4.0
+border_width_right = 2
+expand_margin_right = 4.0
+border_width_bottom = 2
+expand_margin_bottom = 4.0
+border_color = Color(0.9686, 0.7765, 0.5176, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_left = 14
+corner_radius_bottom_right = 14
+anti_aliasing_size = 1.4
+
+[sub_resource type="StyleBoxFlat" id="quiet"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1255, 0.0902, 0.0745, 0.62)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4588, 0.3451, 0.2157, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+anti_aliasing_size = 1.4
+
+[sub_resource type="StyleBoxFlat" id="quiet_hover"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2902, 0.2078, 0.149, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7373, 0.5294, 0.3294, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+anti_aliasing_size = 1.4
+
+[sub_resource type="StyleBoxFlat" id="gameplay_hud"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.076, 0.061, 0.054, 0.91)
+border_width_bottom = 1
+border_color = Color(0.58, 0.39, 0.24, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+shadow_color = Color(0, 0, 0, 0.28)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="hud_chip"]
+content_margin_left = 13.0
+content_margin_top = 6.0
+content_margin_right = 13.0
+content_margin_bottom = 6.0
+bg_color = Color(0.077, 0.059, 0.048, 0.88)
+border_width_left = 2
+border_color = Color(0.72, 0.47, 0.27, 0.86)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+
+[resource]
+default_font = ExtResource("sans")
+default_font_size = 20
+Button/colors/font_color = Color(0.9686, 0.898, 0.8078, 1)
+Button/colors/font_hover_color = Color(0.9686, 0.898, 0.8078, 1)
+Button/colors/font_pressed_color = Color(0.9686, 0.898, 0.8078, 1)
+Button/colors/font_focus_color = Color(0.9686, 0.898, 0.8078, 1)
+Button/colors/font_hover_pressed_color = Color(0.9686, 0.898, 0.8078, 1)
+Button/styles/normal = SubResource("button")
+Button/styles/hover = SubResource("button_hover")
+Button/styles/pressed = SubResource("button_pressed")
+Button/styles/focus = SubResource("focus")
+Label/colors/font_color = Color(0.9686, 0.898, 0.8078, 1)
+MenuTitle/base_type = &"Label"
+MenuTitle/colors/font_color = Color(1, 0.9176, 0.7961, 1)
+MenuTitle/font_sizes/font_size = 66
+MenuTitle/fonts/font = ExtResource("serif")
+MenuTitle/colors/font_shadow_color = Color(0.0863, 0.0392, 0.0235, 0.88)
+MenuTitle/constants/shadow_offset_y = 3
+MenuHeading/base_type = &"Label"
+MenuHeading/colors/font_color = Color(1, 0.9176, 0.7961, 1)
+MenuHeading/font_sizes/font_size = 42
+MenuHeading/fonts/font = ExtResource("serif")
+MenuBody/base_type = &"Label"
+MenuBody/colors/font_color = Color(0.9137, 0.8392, 0.7608, 1)
+MenuBody/font_sizes/font_size = 20
+MenuHint/base_type = &"Label"
+MenuHint/colors/font_color = Color(0.9373, 0.8078, 0.6745, 1)
+MenuHint/font_sizes/font_size = 17
+MenuChapter/base_type = &"Label"
+MenuChapter/colors/font_color = Color(0.9451, 0.7294, 0.502, 1)
+MenuChapter/font_sizes/font_size = 15
+MenuCardTitle/base_type = &"Label"
+MenuCardTitle/colors/font_color = Color(1, 0.9412, 0.851, 1)
+MenuCardTitle/font_sizes/font_size = 23
+MenuCardTitle/fonts/font = ExtResource("serif")
+MenuPanel/base_type = &"Panel"
+MenuPanel/styles/panel = SubResource("panel")
+PrimaryButton/base_type = &"Button"
+PrimaryButton/colors/font_color = Color(0.1373, 0.0863, 0.0588, 1)
+PrimaryButton/colors/font_hover_color = Color(0.1373, 0.0863, 0.0588, 1)
+PrimaryButton/colors/font_pressed_color = Color(0.1373, 0.0863, 0.0588, 1)
+PrimaryButton/colors/font_focus_color = Color(0.1373, 0.0863, 0.0588, 1)
+PrimaryButton/colors/font_hover_pressed_color = Color(0.1373, 0.0863, 0.0588, 1)
+PrimaryButton/styles/normal = SubResource("confirm")
+PrimaryButton/styles/hover = SubResource("confirm_hover")
+PrimaryButton/styles/pressed = SubResource("confirm_pressed")
+PrimaryButton/styles/focus = SubResource("focus")
+QuietButton/base_type = &"Button"
+QuietButton/styles/normal = SubResource("quiet")
+QuietButton/styles/hover = SubResource("quiet_hover")
+QuietButton/styles/pressed = SubResource("button_pressed")
+QuietButton/styles/focus = SubResource("focus")
+ChapterButton/base_type = &"Button"
+ChapterButton/colors/font_color = Color(0, 0, 0, 0)
+ChapterButton/colors/font_hover_color = Color(0, 0, 0, 0)
+ChapterButton/colors/font_pressed_color = Color(0, 0, 0, 0)
+ChapterButton/colors/font_focus_color = Color(0, 0, 0, 0)
+ChapterButton/colors/font_hover_pressed_color = Color(0, 0, 0, 0)
+ChapterButton/styles/normal = SubResource("card")
+ChapterButton/styles/hover = SubResource("card_hover")
+ChapterButton/styles/pressed = SubResource("card_pressed")
+ChapterButton/styles/focus = SubResource("focus_card")
+GameplayHUD/base_type = &"PanelContainer"
+GameplayHUD/styles/panel = SubResource("gameplay_hud")
+HUDChip/base_type = &"PanelContainer"
+HUDChip/styles/panel = SubResource("hud_chip")
+HUDTitle/base_type = &"Label"
+HUDTitle/colors/font_color = Color(1.0, 0.91, 0.78, 1)
+HUDTitle/font_sizes/font_size = 18
+HUDCaption/base_type = &"Label"
+HUDCaption/colors/font_color = Color(0.94, 0.75, 0.55, 1)
+HUDCaption/font_sizes/font_size = 15
+HUDNumber/base_type = &"Label"
+HUDNumber/colors/font_color = Color(1.0, 0.92, 0.8, 1)
+HUDNumber/font_sizes/font_size = 19
+HUDDetail/base_type = &"Label"
+HUDDetail/colors/font_color = Color(0.98, 0.88, 0.73, 1)
+HUDDetail/font_sizes/font_size = 16
+HUDNotice/base_type = &"Label"
+HUDNotice/colors/font_color = Color(1.0, 0.74, 0.46, 1)
+HUDNotice/font_sizes/font_size = 16

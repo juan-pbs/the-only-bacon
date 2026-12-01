@@ -1,11 +1,12 @@
-extends Area2D
+extends "res://scripts/peligro.gd"
 
 const ATLAS := preload("res://assets/sprites/objetos-escenario.png")
+## A value of zero keeps map hazards active for the entire level.
 @export var lifetime := 3.0
 
 
 func _ready() -> void:
-	add_to_group("timed_world")
+	super._ready()
 	collision_layer = 0
 	collision_mask = 1
 	z_index = -1
@@ -32,9 +33,12 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	lifetime -= delta
-	if lifetime <= 0.0:
-		queue_free()
+	if lifetime > 0.0:
+		lifetime -= delta
+		if lifetime <= 0.0:
+			queue_free()
+			return
+	super._process(delta)
 
 
 func _on_body_entered(body: Node2D) -> void:

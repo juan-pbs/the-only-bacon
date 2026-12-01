@@ -1,43 +1,24 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/menu.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/menu/fondo_campamento.png" id="2"]
+[ext_resource type="Script" path="res://scripts/menu.gd" id="script"]
+[ext_resource type="Theme" path="res://assets/menu/tema_menu.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/menu/portada_nueva.png" id="backdrop"]
+[ext_resource type="Texture2D" path="res://assets/menu/capitulos.png" id="chapters"]
 
-[sub_resource type="StyleBoxFlat" id="panel_style"]
-bg_color = Color(0.12, 0.065, 0.035, 0.84)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.72, 0.43, 0.18, 0.9)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
+[sub_resource type="AtlasTexture" id="chapter_1"]
+atlas = ExtResource("chapters")
+region = Rect2(0, 0, 724, 724)
+filter_clip = true
 
-[sub_resource type="StyleBoxFlat" id="button_style"]
-bg_color = Color(0.31, 0.16, 0.075, 0.95)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.84, 0.56, 0.27, 1)
-corner_radius_top_left = 9
-corner_radius_top_right = 9
-corner_radius_bottom_right = 9
-corner_radius_bottom_left = 9
+[sub_resource type="AtlasTexture" id="chapter_2"]
+atlas = ExtResource("chapters")
+region = Rect2(724, 0, 724, 724)
+filter_clip = true
 
-[sub_resource type="StyleBoxFlat" id="button_hover"]
-bg_color = Color(0.48, 0.25, 0.09, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.78, 0.39, 1)
-corner_radius_top_left = 9
-corner_radius_top_right = 9
-corner_radius_bottom_right = 9
-corner_radius_bottom_left = 9
+[sub_resource type="AtlasTexture" id="chapter_3"]
+atlas = ExtResource("chapters")
+region = Rect2(1448, 0, 724, 724)
+filter_clip = true
 
 [node name="Menu" type="Control"]
 layout_mode = 3
@@ -46,16 +27,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1")
-
-[node name="Fondo" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.19, 0.12, 0.08, 1)
+theme = ExtResource("theme")
+script = ExtResource("script")
 
 [node name="ImagenFondo" type="TextureRect" parent="."]
 layout_mode = 1
@@ -65,25 +38,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("2")
+texture = ExtResource("backdrop")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="PanelCentral" type="Panel" parent="."]
+[node name="Contraste" type="ColorRect" parent="."]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -280.0
-offset_top = -315.0
-offset_right = 280.0
-offset_bottom = 315.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("panel_style")
+color = Color(0.06, 0.04, 0.03, 0.32)
 
 [node name="Centro" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -92,70 +59,194 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -244.0
-offset_top = -289.0
-offset_right = 244.0
-offset_bottom = 289.0
+offset_left = -424.0
+offset_top = -305.0
+offset_right = 424.0
+offset_bottom = 305.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
-theme_override_constants/separation = 14
+theme_override_constants/separation = 16
 
 [node name="Titulo" type="Label" parent="Centro"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-horizontal_alignment = 1
+theme_type_variation = &"MenuTitle"
 text = "THE ONLY BACON"
+horizontal_alignment = 1
 
 [node name="Subtitulo" type="Label" parent="Centro"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 25
-horizontal_alignment = 1
+theme_type_variation = &"MenuBody"
 text = "Elige un nivel"
+horizontal_alignment = 1
 
-[node name="Separador" type="Control" parent="Centro"]
-custom_minimum_size = Vector2(0, 12)
+[node name="Niveles" type="HBoxContainer" parent="Centro"]
 layout_mode = 2
+theme_override_constants/separation = 18
 
-[node name="Nivel1" type="Button" parent="Centro"]
-custom_minimum_size = Vector2(0, 62)
+[node name="Nivel1" type="Button" parent="Centro/Niveles"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
-theme_override_styles/normal = SubResource("button_style")
-theme_override_styles/hover = SubResource("button_hover")
-theme_override_styles/pressed = SubResource("button_hover")
-text = "Nivel 1 · La Fogata"
+theme_type_variation = &"ChapterButton"
+text = "Nivel 1"
+custom_minimum_size = Vector2(254, 262)
+size_flags_horizontal = 3
 
-[node name="Nivel2" type="Button" parent="Centro"]
-custom_minimum_size = Vector2(0, 62)
-layout_mode = 2
-theme_override_font_sizes/font_size = 21
-theme_override_styles/normal = SubResource("button_style")
-theme_override_styles/hover = SubResource("button_hover")
-theme_override_styles/pressed = SubResource("button_hover")
-text = "Nivel 2 · El Bodegón de Huevos"
+[node name="Ilustración" type="TextureRect" parent="Centro/Niveles/Nivel1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -100.0
+mouse_filter = 2
+texture = SubResource("chapter_1")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="Nivel3" type="Button" parent="Centro"]
-custom_minimum_size = Vector2(0, 62)
+[node name="Leyenda" type="VBoxContainer" parent="Centro/Niveles/Nivel1"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_right = -13.0
+offset_top = -92.0
+offset_bottom = -7.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Nivel" type="Label" parent="Centro/Niveles/Nivel1/Leyenda"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 21
-theme_override_styles/normal = SubResource("button_style")
-theme_override_styles/hover = SubResource("button_hover")
-theme_override_styles/pressed = SubResource("button_hover")
-text = "Nivel 3 · La Cocina del Desayuno"
+theme_type_variation = &"MenuChapter"
+text = "NIVEL 1"
+mouse_filter = 2
+horizontal_alignment = 1
+
+[node name="Nombre" type="Label" parent="Centro/Niveles/Nivel1/Leyenda"]
+layout_mode = 2
+theme_type_variation = &"MenuCardTitle"
+text = "La Fogata"
+mouse_filter = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Nivel2" type="Button" parent="Centro/Niveles"]
+layout_mode = 2
+theme_type_variation = &"ChapterButton"
+text = "Nivel 2"
+custom_minimum_size = Vector2(254, 262)
+size_flags_horizontal = 3
+
+[node name="Ilustración" type="TextureRect" parent="Centro/Niveles/Nivel2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -100.0
+mouse_filter = 2
+texture = SubResource("chapter_2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Leyenda" type="VBoxContainer" parent="Centro/Niveles/Nivel2"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_right = -13.0
+offset_top = -92.0
+offset_bottom = -7.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Nivel" type="Label" parent="Centro/Niveles/Nivel2/Leyenda"]
+layout_mode = 2
+theme_type_variation = &"MenuChapter"
+text = "NIVEL 2"
+mouse_filter = 2
+horizontal_alignment = 1
+
+[node name="Nombre" type="Label" parent="Centro/Niveles/Nivel2/Leyenda"]
+layout_mode = 2
+theme_type_variation = &"MenuCardTitle"
+text = "El Bodegón de Huevos"
+mouse_filter = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Nivel3" type="Button" parent="Centro/Niveles"]
+layout_mode = 2
+theme_type_variation = &"ChapterButton"
+text = "Nivel 3"
+custom_minimum_size = Vector2(254, 262)
+size_flags_horizontal = 3
+
+[node name="Ilustración" type="TextureRect" parent="Centro/Niveles/Nivel3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -100.0
+mouse_filter = 2
+texture = SubResource("chapter_3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Leyenda" type="VBoxContainer" parent="Centro/Niveles/Nivel3"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_right = -13.0
+offset_top = -92.0
+offset_bottom = -7.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Nivel" type="Label" parent="Centro/Niveles/Nivel3/Leyenda"]
+layout_mode = 2
+theme_type_variation = &"MenuChapter"
+text = "NIVEL 3"
+mouse_filter = 2
+horizontal_alignment = 1
+
+[node name="Nombre" type="Label" parent="Centro/Niveles/Nivel3/Leyenda"]
+layout_mode = 2
+theme_type_variation = &"MenuCardTitle"
+text = "La Cocina del Desayuno"
+mouse_filter = 2
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Salir" type="Button" parent="Centro"]
-custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-theme_override_styles/normal = SubResource("button_style")
-theme_override_styles/hover = SubResource("button_hover")
-theme_override_styles/pressed = SubResource("button_hover")
+theme_type_variation = &"QuietButton"
 text = "Salir"
+custom_minimum_size = Vector2(142, 43)
+size_flags_horizontal = 4
 
 [node name="Controles" type="Label" parent="Centro"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
+theme_type_variation = &"MenuHint"
+text = "WASD o flechas para moverte  ·  J para lanzar  ·  Esc para pausar"
 horizontal_alignment = 1
 autowrap_mode = 3
-text = "WASD: moverse · Shift: correr · J: lanzar · K: saltar · L: esquivar · H: ocultarse · Q: cambiar objeto"

@@ -2,8 +2,17 @@ extends "res://scripts/nivel_base.gd"
 
 const EXPLORATION_FOG := preload("res://shaders/exploration_fog.gdshader")
 const MATCH_DARKNESS := preload("res://shaders/match_darkness.gdshader")
+const TORCH_TEXTURE := preload("res://assets/sprites/recogibles/antorcha.svg")
+const THUNDER := preload("res://assets/audio/trueno_cocina.wav")
 const FOG_PIXEL_SIZE := 16.0
 const FOG_REVEAL_RADIUS := 310.0
+const MATCH_LIGHT_RADIUS := 145.0
+const UNDERGROUND_MATCH_LIGHT_RADIUS := 110.0
+const LEVEL_TIMES := {2: 120.0, 3: 240.0}
+const MAX_PLACED_TORCHES := 12
+const LIGHTNING_INTERVAL := 15.0
+const LIGHTNING_DURATION := 1.5
+const THUNDER_DELAY := 0.18
 
 @export_range(2, 3) var level_number := 2
 
@@ -11,26 +20,24 @@ var fog_overlay: ColorRect
 var fog_image: Image
 var fog_texture: ImageTexture
 var last_reveal_position := Vector2.INF
+var underground := false
+var torch_positions := PackedVector2Array()
+var time_until_lightning := LIGHTNING_INTERVAL
+var lightning_time := -1.0
+var thunder_pending := false
 
 func _ready() -> void:
 	var width: float = $Pisos.columns * 102.0
 	var height: float = $Pisos.rows * 102.0
-	remaining = 190.0 if level_number == 2 else 180.0
+	remaining = LEVEL_TIMES[level_number]
 	$HUD/Barra/Fila/Titulo.text = "NIVEL 2 · EL BODEGÓN DE HUEVOS" if level_number == 2 else "NIVEL 3 · LA COCINA DEL DESAYUNO"
-	for child in get_children():
-		if child is CharacterBody2D and child != player:
-			var enemy := child as CharacterBody2D
-			var route: Array[Vector2] = [enemy.position, enemy.position + Vector2(80, -70)]
-			enemy.set("target", player)
-			enemy.set("patrol_points", route)
-			if enemy.get("kind") == "cuache":
-				enemy.set("guard_post", $Salida.position)
-			enemies.append(enemy)
 	if level_number == 2:
 		_setup_exploration_fog(Vector2(width, height))
 	else:
 		_setup_match_darkness(Vector2(width, height))
 	super._ready()
+	if level_number == 3:
+		_show_notice("Recoge antorchas y pulsa F para iluminar el camino")
 
 
 func _level_number() -> int:
@@ -43,6 +50,8 @@ func _process(delta: float) -> void:
 			_update_exploration_fog()
 		else:
 			fog_overlay.material.set_shader_parameter("flame_position", player.match_light_position())
+			_update_underground_light()
+			_update_lightning(delta)
 	super._process(delta)
 
 
@@ -75,8 +84,70 @@ func _setup_match_darkness(world_size: Vector2) -> void:
 	material.shader = MATCH_DARKNESS
 	material.set_shader_parameter("world_size", world_size)
 	material.set_shader_parameter("flame_position", player.match_light_position())
+	material.set_shader_parameter("light_radius", MATCH_LIGHT_RADIUS)
+	material.set_shader_parameter("lightning", 0.0)
 	fog_overlay.material = material
 	add_child(fog_overlay)
+
+
+func _update_underground_light() -> void:
+	var passage := $Escenario/PasajeSubterraneo
+	var inside: bool = passage.FLOOR.has_point(passage.to_local(player.global_position))
+	if inside == underground:
+		return
+	underground = inside
+	fog_overlay.material.set_shader_parameter("light_radius", UNDERGROUND_MATCH_LIGHT_RADIUS if inside else MATCH_LIGHT_RADIUS)
+	if inside:
+		_show_notice("Drenaje: esquiva el vapor y cruza antes de que cedan las tablas")
+
+
+func place_torch(at: Vector2) -> bool:
+	if level_number != 3 or paused or finished or torch_positions.size() >= MAX_PLACED_TORCHES:
+		return false
+	var flame := at + Vector2(0.0, -30.0)
+	for existing in torch_positions:
+		if existing.distance_squared_to(flame) < 1024.0:
+			_show_notice("Ya hay una antorcha en este punto")
+			return false
+	torch_positions.append(flame)
+	var torch := Sprite2D.new()
+	torch.texture = TORCH_TEXTURE
+	torch.z_index = 12
+	torch.scale = Vector2.ONE * 0.39
+	torch.position = $Escenario.to_local(at + Vector2(0.0, -21.0))
+	$Escenario.add_child(torch)
+	var positions := torch_positions.duplicate()
+	positions.resize(MAX_PLACED_TORCHES)
+	fog_overlay.material.set_shader_parameter("torch_positions", positions)
+	fog_overlay.material.set_shader_parameter("torch_count", torch_positions.size())
+	return true
+
+
+func _update_lightning(delta: float) -> void:
+	time_until_lightning -= delta
+	if time_until_lightning <= 0.0:
+		lightning_time = fposmod(-time_until_lightning, LIGHTNING_INTERVAL)
+		time_until_lightning = LIGHTNING_INTERVAL - lightning_time
+		thunder_pending = true
+	elif lightning_time >= 0.0:
+		lightning_time += delta
+	if lightning_time < 0.0:
+		return
+	if thunder_pending and lightning_time >= THUNDER_DELAY:
+		thunder_pending = false
+		get_node("/root/Musica").reproducir_efecto(THUNDER)
+	var first := _lightning_pulse(0.0, 0.30)
+	var second := _lightning_pulse(0.52, 0.27)
+	var third := _lightning_pulse(1.05, 0.45)
+	fog_overlay.material.set_shader_parameter("lightning", first * 0.67 + second * 0.50 + third * 0.42)
+	if lightning_time >= LIGHTNING_DURATION:
+		lightning_time = -1.0
+		fog_overlay.material.set_shader_parameter("lightning", 0.0)
+
+
+func _lightning_pulse(start: float, duration: float) -> float:
+	var pulse := sin(PI * clampf((lightning_time - start) / duration, 0.0, 1.0))
+	return pulse * pulse
 
 
 func _update_exploration_fog() -> void:

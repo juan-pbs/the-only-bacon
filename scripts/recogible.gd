@@ -4,9 +4,11 @@ const CAN_STRIP := preload("res://assets/sprites/tocino_animado/tiras/can_spin.p
 const PAN_TEXTURE := preload("res://assets/sprites/recogibles/cacerola.png")
 const BUTTER_TEXTURE := preload("res://assets/sprites/recogibles/mantequilla.png")
 const CLOCK_TEXTURE := preload("res://assets/sprites/recogibles/reloj.png")
-const NAMES := {"can": "LATA", "pan": "CACEROLA", "butter": "+25 VIDA", "clock": "+10 s"}
+const TORCH_TEXTURE := preload("res://assets/sprites/recogibles/antorcha.svg")
+const NAMES := {"can": "LATA", "pan": "CACEROLA", "butter": "+25 VIDA", "clock": "+10 s", "torch": "ANTORCHA"}
 
-@export_enum("can", "pan", "butter", "clock") var kind := "can"
+@export_enum("can", "pan", "butter", "clock", "torch") var kind := "can"
+@export var respawns := true
 @export_range(0.1, 60.0, 0.1) var respawn_seconds := 5.0
 @export_range(0.0, 24.0, 0.5) var float_height := 8.0
 @export_range(0.1, 10.0, 0.1) var float_speed := 3.0
@@ -48,6 +50,9 @@ func _ready() -> void:
 		"clock":
 			sprite.texture = CLOCK_TEXTURE
 			sprite.scale = Vector2.ONE * 0.075
+		"torch":
+			sprite.texture = TORCH_TEXTURE
+			sprite.scale = Vector2.ONE * 0.36
 	add_child(sprite)
 	var label := Label.new()
 	label.text = NAMES[kind]
@@ -82,6 +87,8 @@ func _process(delta: float) -> void:
 	if level.get("paused") or level.get("finished"):
 		return
 	if collected:
+		if not respawns:
+			return
 		respawn_remaining -= delta
 		if respawn_remaining <= 0.0:
 			collected = false
@@ -100,3 +107,5 @@ func _on_body_entered(body: Node2D) -> void:
 		respawn_remaining = respawn_seconds
 		hide()
 		set_deferred("monitoring", false)
+		if not respawns:
+			set_process(false)

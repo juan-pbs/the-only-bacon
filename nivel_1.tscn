@@ -2,13 +2,15 @@
 
 [ext_resource type="Script" path="res://scripts/nivel_1.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/piso.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/salida_aleatoria.gd" id="random_exit"]
+[ext_resource type="Script" path="res://scripts/peligro.gd" id="hazard"]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/objetos-escenario.png" id="prop_atlas"]
 [ext_resource type="Script" path="res://scripts/recogible.gd" id="pickup_script"]
 [ext_resource type="Script" path="res://scripts/charco_aceite.gd" id="oil_script"]
 [ext_resource type="Script" path="res://scripts/zona_escondite.gd" id="hide_script"]
 [ext_resource type="Script" path="res://scripts/refugio_inicial.gd" id="shelter_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/piso_nivel_1.png" id="floor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/escenarios/tierra_campamento.png" id="floor"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tocino_animado/tiras/can_spin.png" id="can"]
 [ext_resource type="Texture2D" path="res://assets/sprites/recogibles/cacerola.png" id="pan"]
 [ext_resource type="Texture2D" path="res://assets/sprites/recogibles/mantequilla.png" id="butter"]
@@ -18,6 +20,21 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/tocino_animado/tiras/idle_down.png" id="tocino_preview"]
 [ext_resource type="Script" path="res://scripts/enemigo.gd" id="tlacua_0_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/acciones/tlacua-direcciones.png" id="tlacua_0_preview"]
+
+[ext_resource type="Script" path="res://scripts/perimetro.gd" id="map_border"]
+[ext_resource type="Script" path="res://scripts/zona_escenario.gd" id="map_zone"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/escenarios/utileria_escenarios.png" id="prop_nuevo"]
+[ext_resource type="Shader" path="res://shaders/utileria_escenario.gdshader" id="prop_alpha"]
+
+[ext_resource type="Theme" path="res://assets/menu/tema_menu.tres" id="menu_theme"]
+
+[ext_resource type="PackedScene" path="res://assets/sprites/recogibles/lata_recogible.tscn" id="extra_can"]
+[ext_resource type="PackedScene" path="res://assets/sprites/recogibles/sarten_recogible.tscn" id="extra_pan"]
+[ext_resource type="PackedScene" path="res://assets/sprites/recogibles/mantequilla_recogible.tscn" id="extra_butter"]
+[ext_resource type="PackedScene" path="res://assets/sprites/recogibles/reloj_recogible.tscn" id="extra_clock"]
+
+[ext_resource type="Script" path="res://scripts/vida_segmentada.gd" id="enemy_bars"]
 
 [sub_resource type="StyleBoxFlat" id="life_background"]
 bg_color = Color(0.2, 0.085, 0.075, 1)
@@ -54,20 +71,15 @@ corner_radius_bottom_left = 9
 size = Vector2(42, 42)
 
 
-[sub_resource type="RectangleShape2D" id="shape_1"]
-size = Vector2(140, 2130)
+ze = Vector2(140, 2130)
 
-[sub_resource type="RectangleShape2D" id="shape_2"]
-size = Vector2(140, 2130)
+ze = Vector2(140, 2130)
 
-[sub_resource type="RectangleShape2D" id="shape_3"]
-size = Vector2(1530, 130)
+ze = Vector2(1530, 130)
 
-[sub_resource type="RectangleShape2D" id="shape_4"]
-size = Vector2(740, 135)
+ze = Vector2(740, 135)
 
-[sub_resource type="RectangleShape2D" id="shape_5"]
-size = Vector2(740, 135)
+ze = Vector2(740, 135)
 
 [sub_resource type="AtlasTexture" id="atlas_fence"]
 atlas = ExtResource("prop_atlas")
@@ -90,8 +102,7 @@ region = Rect2(480, 65, 355, 390)
 [sub_resource type="RectangleShape2D" id="shape_8"]
 size = Vector2(145, 155)
 
-[sub_resource type="RectangleShape2D" id="shape_9"]
-size = Vector2(145, 155)
+ze = Vector2(145, 155)
 
 [sub_resource type="RectangleShape2D" id="shape_10"]
 size = Vector2(145, 150)
@@ -136,14 +147,11 @@ size = Vector2(24, 105)
 [sub_resource type="RectangleShape2D" id="shape_22"]
 size = Vector2(24, 105)
 
-[sub_resource type="RectangleShape2D" id="shape_23"]
-size = Vector2(145, 155)
+ze = Vector2(145, 155)
 
-[sub_resource type="RectangleShape2D" id="shape_24"]
-size = Vector2(145, 155)
+ze = Vector2(145, 155)
 
-[sub_resource type="RectangleShape2D" id="shape_25"]
-size = Vector2(145, 150)
+ze = Vector2(145, 150)
 
 [sub_resource type="RectangleShape2D" id="shape_26"]
 size = Vector2(145, 150)
@@ -154,6 +162,9 @@ region = Rect2(1315, 65, 445, 420)
 
 [sub_resource type="RectangleShape2D" id="shape_27"]
 size = Vector2(310, 300)
+
+[sub_resource type="CircleShape2D" id="fire_damage"]
+radius = 182.0
 
 [sub_resource type="CircleShape2D" id="shape_28"]
 radius = 28
@@ -174,11 +185,11 @@ radius = 28
 [sub_resource type="CircleShape2D" id="shape_32"]
 radius = 28
 
-[sub_resource type="CircleShape2D" id="shape_33"]
-radius = 95
+[sub_resource type="RectangleShape2D" id="shape_33"]
+size = Vector2(178, 108)
 
-[sub_resource type="CircleShape2D" id="shape_34"]
-radius = 95
+[sub_resource type="RectangleShape2D" id="shape_34"]
+size = Vector2(178, 108)
 
 [sub_resource type="CircleShape2D" id="shape_35"]
 radius = 145
@@ -213,24 +224,64 @@ animations = [{
 [sub_resource type="CircleShape2D" id="tlacua_0_body_shape"]
 radius = 24.0
 
-[sub_resource type="StyleBoxFlat" id="tlacua_0_health_background"]
-bg_color = Color(0.12, 0.09, 0.1, 0.95)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.96, 0.81, 0.56, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+[sub_resource type="RectangleShape2D" id="refugio_caja"]
+size = Vector2(84, 90)
 
-[sub_resource type="StyleBoxFlat" id="tlacua_0_health_fill"]
-bg_color = Color(0.9, 0.39, 0.22, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+[sub_resource type="RectangleShape2D" id="refugio_cerca"]
+size = Vector2(170, 68)
+
+[sub_resource type="RectangleShape2D" id="perimetro_Oeste0"]
+size = Vector2(140, 4896)
+
+[sub_resource type="RectangleShape2D" id="perimetro_Este0"]
+size = Vector2(140, 4896)
+
+[sub_resource type="RectangleShape2D" id="perimetro_Norte0"]
+size = Vector2(1709, 135)
+
+[sub_resource type="RectangleShape2D" id="perimetro_Norte1"]
+size = Vector2(1709, 135)
+
+[sub_resource type="RectangleShape2D" id="perimetro_Sur0"]
+size = Vector2(3468, 130)
+
+[sub_resource type="RectangleShape2D" id="recorte_ClarosDelNorte"]
+size = Vector2(827, 926)
+
+[sub_resource type="RectangleShape2D" id="recorte_EntranteLenera"]
+size = Vector2(555, 994)
+
+[sub_resource type="RectangleShape2D" id="recorte_EsquinaDelRefugio"]
+size = Vector2(725, 599)
+
+[sub_resource type="RectangleShape2D" id="muro_interior_1"]
+size = Vector2(930, 70)
+
+[sub_resource type="RectangleShape2D" id="muro_interior_2"]
+size = Vector2(940, 66)
+
+[sub_resource type="RectangleShape2D" id="muro_interior_3"]
+size = Vector2(62, 610)
+
+[sub_resource type="RectangleShape2D" id="muro_interior_4"]
+size = Vector2(590, 68)
+
+[sub_resource type="RectangleShape2D" id="muro_interior_5"]
+size = Vector2(62, 385)
+
+[sub_resource type="RectangleShape2D" id="muro_interior_6"]
+size = Vector2(610, 66)
+
+[sub_resource type="AtlasTexture" id="atlas_prop_nuevo"]
+atlas = ExtResource("prop_nuevo")
+region = Rect2(65, 125, 590, 515)
+filter_clip = true
+
+[sub_resource type="ShaderMaterial" id="material_prop_nuevo"]
+shader = ExtResource("prop_alpha")
+
+[sub_resource type="RectangleShape2D" id="colision_prop_nuevo"]
+size = Vector2(160, 138)
 
 [node name="Nivel1" type="Node2D"]
 script = ExtResource("1")
@@ -238,20 +289,78 @@ script = ExtResource("1")
 [node name="Pisos" type="Node2D" parent="."]
 z_index = -2
 script = ExtResource("4")
-columns = 15
-rows = 21
+columns = 34
+rows = 48
 level_number = 1
 
 [node name="PisoVisible" type="Sprite2D" parent="Pisos"]
-position = Vector2(765, 1071)
+region_rect = Rect2(0, 0, 3468, 4896)
+region_enabled = true
+texture_repeat = 2
+position = Vector2(1734, 2448)
 texture = ExtResource("floor")
+
+[node name="SenderoDelCampamento" type="Line2D" parent="Pisos"]
+points = PackedVector2Array(1734, 4704, 1734, 3634, 1519, 3314, 1405, 3051, 1281, 2766, 1224, 2423, 1292, 2011, 1485, 1783, 1734, 1451, 1734, 145)
+width = 95.0
+default_color = Color(0.77, 0.55, 0.32, 0.36)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="SenderoDelDesayuno" type="Line2D" parent="Pisos"]
+points = PackedVector2Array(1734, 3634, 2051, 3474, 2255, 3177, 2253, 2651, 2278, 2201, 2142, 1934, 1734, 1451)
+width = 70.0
+default_color = Color(0.77, 0.55, 0.32, 0.36)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
 
 [node name="Escenario" type="Node2D" parent="."]
 
+[node name="SueloClaroFogata" type="Node2D" parent="Escenario"]
+z_index = -1
+position = Vector2(1734, 2400)
+script = ExtResource("map_zone")
+style = 0
+size = Vector2(480, 505)
+
+[node name="SueloLeñera" type="Node2D" parent="Escenario"]
+z_index = -1
+position = Vector2(975, 2766)
+script = ExtResource("map_zone")
+style = 0
+size = Vector2(350, 690)
+
+[node name="SueloDesayuno" type="Node2D" parent="Escenario"]
+z_index = -1
+position = Vector2(2618, 2583)
+script = ExtResource("map_zone")
+style = 0
+size = Vector2(410, 625)
+
+[node name="SueloProvisionesNorte" type="Node2D" parent="Escenario"]
+z_index = -1
+position = Vector2(1224, 971)
+script = ExtResource("map_zone")
+style = 0
+size = Vector2(435, 280)
+
+[node name="SueloCampamentoSur" type="Node2D" parent="Escenario"]
+z_index = -1
+position = Vector2(952, 3920)
+script = ExtResource("map_zone")
+style = 0
+size = Vector2(380, 445)
+
 [node name="Limites" type="Node2D" parent="."]
+script = ExtResource("map_border")
+style = 0
 
 [node name="Tocino" type="CharacterBody2D" parent="."]
-position = Vector2(765, 1920)
+position = Vector2(1734, 4674)
 z_index = 20
 collision_layer = 1
 collision_mask = 18
@@ -277,11 +386,13 @@ position_smoothing_enabled = true
 position_smoothing_speed = 5.0
 limit_left = 0
 limit_top = 0
-limit_right = 1530
-limit_bottom = 2130
+limit_right = 3468
+limit_bottom = 4896
 
 [node name="Salida" type="Area2D" parent="."]
-position = Vector2(765, 90)
+position = Vector2(1734, 90)
+script = ExtResource("random_exit")
+candidates = PackedVector2Array(1734, 90, 1065, 90, 2280, 90, 70, 1394, 3398, 2194)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Salida"]
 shape = SubResource("exit_shape")
@@ -289,18 +400,24 @@ shape = SubResource("exit_shape")
 [node name="HUD" type="CanvasLayer" parent="."]
 
 [node name="Barra" type="PanelContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
 offset_left = 16.0
-offset_top = 16.0
-offset_right = 944.0
-offset_bottom = 72.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = 73.0
+grow_horizontal = 2
+theme = ExtResource("menu_theme")
+theme_type_variation = &"GameplayHUD"
+mouse_filter = 2
 
 [node name="Fila" type="HBoxContainer" parent="HUD/Barra"]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 16
 
 [node name="Titulo" type="Label" parent="HUD/Barra/Fila"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 23
+theme_type_variation = &"HUDTitle"
 text = "NIVEL 1 · LA FOGATA"
 
 [node name="Espacio" type="Control" parent="HUD/Barra/Fila"]
@@ -309,12 +426,13 @@ size_flags_horizontal = 3
 
 [node name="VidaTexto" type="Label" parent="HUD/Barra/Fila"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 19
+theme_type_variation = &"HUDCaption"
 text = "VIDA"
 
 [node name="VidaBarra" type="ProgressBar" parent="HUD/Barra/Fila"]
 custom_minimum_size = Vector2(165, 23)
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_styles/background = SubResource("life_background")
 theme_override_styles/fill = SubResource("life_fill")
 value = 100.0
@@ -322,8 +440,8 @@ show_percentage = false
 
 [node name="Tiempo" type="Label" parent="HUD/Barra/Fila"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Tiempo: 120"
+theme_type_variation = &"HUDNumber"
+text = "Tiempo: 60"
 
 [node name="Pausa" type="Button" parent="HUD/Barra/Fila"]
 layout_mode = 2
@@ -353,25 +471,56 @@ color = Color(1, 0.84, 0.55, 1)
 
 [node name="PausaPanel" type="ColorRect" parent="HUD"]
 visible = false
-offset_right = 960.0
-offset_bottom = 720.0
-color = Color(0.09, 0.055, 0.03, 0.8)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.065, 0.052, 0.046, 0.76)
+theme = ExtResource("menu_theme")
+
+[node name="PanelCentral" type="Panel" parent="HUD/PausaPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -275.0
+offset_top = -204.0
+offset_right = 275.0
+offset_bottom = 204.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"MenuPanel"
+mouse_filter = 2
 
 [node name="Caja" type="VBoxContainer" parent="HUD/PausaPanel"]
-offset_left = 300.0
-offset_top = 218.0
-offset_right = 660.0
-offset_bottom = 500.0
-theme_override_constants/separation = 20
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -231.0
+offset_top = -164.0
+offset_right = 231.0
+offset_bottom = 164.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 16
 
 [node name="Titulo" type="Label" parent="HUD/PausaPanel/Caja"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
+theme_type_variation = &"MenuHeading"
 horizontal_alignment = 1
+autowrap_mode = 3
 text = "PAUSA"
 
 [node name="Reanudar" type="Button" parent="HUD/PausaPanel/Caja"]
 layout_mode = 2
+theme_type_variation = &"PrimaryButton"
 custom_minimum_size = Vector2(0, 54)
 text = "Continuar"
 
@@ -382,472 +531,381 @@ text = "Reiniciar nivel"
 
 [node name="Volver" type="Button" parent="HUD/PausaPanel/Caja"]
 layout_mode = 2
+theme_type_variation = &"QuietButton"
 custom_minimum_size = Vector2(0, 54)
 text = "Volver al menú"
 
 [node name="Resultado" type="ColorRect" parent="HUD"]
 visible = false
-offset_right = 960.0
-offset_bottom = 720.0
-color = Color(0.08, 0.065, 0.04, 0.78)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.065, 0.052, 0.046, 0.76)
+theme = ExtResource("menu_theme")
+
+[node name="PanelCentral" type="Panel" parent="HUD/Resultado"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -275.0
+offset_top = -188.0
+offset_right = 275.0
+offset_bottom = 188.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"MenuPanel"
+mouse_filter = 2
 
 [node name="Caja" type="VBoxContainer" parent="HUD/Resultado"]
-offset_left = 245.0
-offset_top = 240.0
-offset_right = 715.0
-offset_bottom = 490.0
-theme_override_constants/separation = 20
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -231.0
+offset_top = -164.0
+offset_right = 231.0
+offset_bottom = 164.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 16
 
 [node name="Mensaje" type="Label" parent="HUD/Resultado/Caja"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
+theme_type_variation = &"MenuHeading"
 horizontal_alignment = 1
+autowrap_mode = 3
 text = "¡Escapaste!"
 
 [node name="Reintentar" type="Button" parent="HUD/Resultado/Caja"]
 layout_mode = 2
+theme_type_variation = &"PrimaryButton"
 custom_minimum_size = Vector2(0, 58)
 text = "Jugar otra vez"
 
 [node name="Volver" type="Button" parent="HUD/Resultado/Caja"]
 layout_mode = 2
+theme_type_variation = &"QuietButton"
 custom_minimum_size = Vector2(0, 58)
 text = "Volver al menú"
 
-[node name="LimiteIzquierdo" type="StaticBody2D" parent="Limites"]
-position = Vector2(70, 1065)
+[node name="ClarosDelNorte" type="StaticBody2D" parent="Limites"]
+position = Vector2(3054.5, 463)
+collision_layer = 2
+collision_mask = 0
+metadata/recorte = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/ClarosDelNorte"]
+shape = SubResource("recorte_ClarosDelNorte")
+
+[node name="EntranteLeñera" type="StaticBody2D" parent="Limites"]
+position = Vector2(277.5, 3057)
+collision_layer = 2
+collision_mask = 0
+metadata/recorte = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/EntranteLeñera"]
+shape = SubResource("recorte_EntranteLenera")
+
+[node name="EsquinaDelRefugio" type="StaticBody2D" parent="Limites"]
+position = Vector2(3105.5, 4596.5)
+collision_layer = 2
+collision_mask = 0
+metadata/recorte = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/EsquinaDelRefugio"]
+shape = SubResource("recorte_EsquinaDelRefugio")
+
+[node name="TroncosDelRefugio" type="StaticBody2D" parent="Limites"]
+position = Vector2(1730, 4210)
+collision_layer = 2
+collision_mask = 0
+metadata/muro_interior = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/TroncosDelRefugio"]
+shape = SubResource("muro_interior_1")
+
+[node name="TroncosDelClaroAlto" type="StaticBody2D" parent="Limites"]
+position = Vector2(1430, 1830)
+collision_layer = 2
+collision_mask = 0
+metadata/muro_interior = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/TroncosDelClaroAlto"]
+shape = SubResource("muro_interior_2")
+
+[node name="VallaDelSenderoEste" type="StaticBody2D" parent="Limites"]
+position = Vector2(2130, 3200)
+collision_layer = 2
+collision_mask = 0
+metadata/muro_interior = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/VallaDelSenderoEste"]
+shape = SubResource("muro_interior_3")
+
+[node name="TroncosDelMirador" type="StaticBody2D" parent="Limites"]
+position = Vector2(2490, 1100)
+collision_layer = 2
+collision_mask = 0
+metadata/muro_interior = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/TroncosDelMirador"]
+shape = SubResource("muro_interior_4")
+
+[node name="VallaDelSenderoOeste" type="StaticBody2D" parent="Limites"]
+position = Vector2(660, 1910)
+collision_layer = 2
+collision_mask = 0
+metadata/muro_interior = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/VallaDelSenderoOeste"]
+shape = SubResource("muro_interior_5")
+
+[node name="TroncosDeProvisiones" type="StaticBody2D" parent="Limites"]
+position = Vector2(2460, 3660)
+collision_layer = 2
+collision_mask = 0
+metadata/muro_interior = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/TroncosDeProvisiones"]
+shape = SubResource("muro_interior_6")
+
+[node name="BiselMiradorNorte" type="StaticBody2D" parent="Limites"]
+collision_layer = 2
+collision_mask = 0
+metadata/bisel = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Limites/BiselMiradorNorte"]
+polygon = PackedVector2Array(2266, 0, 2641, 0, 2641, 405, 2565, 330, 2430, 172)
+
+[node name="BiselSenderoSur" type="StaticBody2D" parent="Limites"]
+collision_layer = 2
+collision_mask = 0
+metadata/bisel = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Limites/BiselSenderoSur"]
+polygon = PackedVector2Array(0, 4420, 0, 4896, 400, 4896, 254, 4800, 92, 4610)
+
+[node name="BiselClaroEste" type="StaticBody2D" parent="Limites"]
+collision_layer = 2
+collision_mask = 0
+metadata/bisel = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Limites/BiselClaroEste"]
+polygon = PackedVector2Array(3100, 4297, 3468, 4297, 3468, 3940, 3380, 4040, 3210, 4210)
+
+[node name="MuroOeste" type="StaticBody2D" parent="Limites"]
+position = Vector2(70, 2448)
+collision_layer = 2
+collision_mask = 0
+metadata/inward = Vector2(1, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/MuroOeste"]
+shape = SubResource("perimetro_Oeste0")
+
+[node name="MuroEste" type="StaticBody2D" parent="Limites"]
+position = Vector2(3398, 2448)
+collision_layer = 2
+collision_mask = 0
+metadata/inward = Vector2(-1, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/MuroEste"]
+shape = SubResource("perimetro_Este0")
+
+[node name="MuroNorte1" type="StaticBody2D" parent="Limites"]
+position = Vector2(854.5, 67.5)
+collision_layer = 2
+collision_mask = 0
+metadata/inward = Vector2(0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/MuroNorte1"]
+shape = SubResource("perimetro_Norte0")
+
+[node name="MuroNorte2" type="StaticBody2D" parent="Limites"]
+position = Vector2(2613.5, 67.5)
+collision_layer = 2
+collision_mask = 0
+metadata/inward = Vector2(0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/MuroNorte2"]
+shape = SubResource("perimetro_Norte1")
+
+[node name="MuroSur" type="StaticBody2D" parent="Limites"]
+position = Vector2(1734, 4831)
+collision_layer = 2
+collision_mask = 0
+metadata/inward = Vector2(0, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/MuroSur"]
+shape = SubResource("perimetro_Sur0")
+
+[node name="CajasLeña" type="StaticBody2D" parent="Escenario"]
+position = Vector2(971, 2806)
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/LimiteIzquierdo"]
-shape = SubResource("shape_1")
+[node name="Sprite2D" type="Sprite2D" parent="Escenario/CajasLeña"]
+material = SubResource("material_prop_nuevo")
+texture = SubResource("atlas_prop_nuevo")
+scale = Vector2(0.31, 0.31)
 
-[node name="LimiteDerecho" type="StaticBody2D" parent="Limites"]
-position = Vector2(1460, 1065)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/LimiteDerecho"]
-shape = SubResource("shape_2")
-
-[node name="LimiteInferior" type="StaticBody2D" parent="Limites"]
-position = Vector2(765, 2065)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/LimiteInferior"]
-shape = SubResource("shape_3")
-
-[node name="LimiteSuperiorIzquierdo" type="StaticBody2D" parent="Limites"]
-position = Vector2(370, 67.5)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/LimiteSuperiorIzquierdo"]
-shape = SubResource("shape_4")
-
-[node name="LimiteSuperiorDerecho" type="StaticBody2D" parent="Limites"]
-position = Vector2(1160, 67.5)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites/LimiteSuperiorDerecho"]
-shape = SubResource("shape_5")
-
-[node name="CercaNorte_0" type="Sprite2D" parent="Escenario"]
-position = Vector2(120, 45)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-
-[node name="CercaNorte_1" type="Sprite2D" parent="Escenario"]
-position = Vector2(360, 45)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-
-[node name="CercaNorte_2" type="Sprite2D" parent="Escenario"]
-position = Vector2(643, 45)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-
-[node name="CercaNorte_3" type="Sprite2D" parent="Escenario"]
-position = Vector2(887, 45)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-
-[node name="CercaNorte_4" type="Sprite2D" parent="Escenario"]
-position = Vector2(1170, 45)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-
-[node name="CercaNorte_5" type="Sprite2D" parent="Escenario"]
-position = Vector2(1410, 45)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-
-[node name="CercaSur_0" type="Sprite2D" parent="Escenario"]
-position = Vector2(115, 2090)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-
-[node name="CercaSur_1" type="Sprite2D" parent="Escenario"]
-position = Vector2(325, 2090)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-
-[node name="CercaSur_2" type="Sprite2D" parent="Escenario"]
-position = Vector2(535, 2090)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-
-[node name="CercaSur_3" type="Sprite2D" parent="Escenario"]
-position = Vector2(745, 2090)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-
-[node name="CercaSur_4" type="Sprite2D" parent="Escenario"]
-position = Vector2(955, 2090)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-
-[node name="CercaSur_5" type="Sprite2D" parent="Escenario"]
-position = Vector2(1165, 2090)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-
-[node name="CercaSur_6" type="Sprite2D" parent="Escenario"]
-position = Vector2(1415, 2090)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-
-[node name="CercaOeste_0" type="Sprite2D" parent="Escenario"]
-position = Vector2(40, 255)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="CercaEste_0" type="Sprite2D" parent="Escenario"]
-position = Vector2(1490, 255)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="CercaOeste_1" type="Sprite2D" parent="Escenario"]
-position = Vector2(40, 465)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="CercaEste_1" type="Sprite2D" parent="Escenario"]
-position = Vector2(1490, 465)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="CercaOeste_2" type="Sprite2D" parent="Escenario"]
-position = Vector2(40, 675)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="CercaEste_2" type="Sprite2D" parent="Escenario"]
-position = Vector2(1490, 675)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="CercaOeste_3" type="Sprite2D" parent="Escenario"]
-position = Vector2(40, 885)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="CercaEste_3" type="Sprite2D" parent="Escenario"]
-position = Vector2(1490, 885)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="CercaOeste_4" type="Sprite2D" parent="Escenario"]
-position = Vector2(40, 1095)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="CercaEste_4" type="Sprite2D" parent="Escenario"]
-position = Vector2(1490, 1095)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="CercaOeste_5" type="Sprite2D" parent="Escenario"]
-position = Vector2(40, 1305)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="CercaEste_5" type="Sprite2D" parent="Escenario"]
-position = Vector2(1490, 1305)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="CercaOeste_6" type="Sprite2D" parent="Escenario"]
-position = Vector2(40, 1515)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="CercaEste_6" type="Sprite2D" parent="Escenario"]
-position = Vector2(1490, 1515)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="CercaOeste_7" type="Sprite2D" parent="Escenario"]
-position = Vector2(40, 1725)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="CercaEste_7" type="Sprite2D" parent="Escenario"]
-position = Vector2(1490, 1725)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="CercaOeste_8" type="Sprite2D" parent="Escenario"]
-position = Vector2(40, 1935)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="CercaEste_8" type="Sprite2D" parent="Escenario"]
-position = Vector2(1490, 1935)
-texture = SubResource("atlas_fence")
-scale = Vector2(0.55, 0.55)
-rotation = 1.5708
-
-[node name="Obstaculo_00" type="StaticBody2D" parent="Escenario"]
-position = Vector2(300, 480)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="Escenario/Obstaculo_00"]
-texture = SubResource("atlas_crate")
-scale = Vector2(0.5, 0.5)
-
-[node name="Colision1" type="CollisionShape2D" parent="Escenario/Obstaculo_00"]
+[node name="Colision1" type="CollisionShape2D" parent="Escenario/CajasLeña"]
 position = Vector2(0, -6)
-shape = SubResource("shape_6")
+shape = SubResource("colision_prop_nuevo")
 
-[node name="Obstaculo_01" type="StaticBody2D" parent="Escenario"]
-position = Vector2(1190, 475)
+[node name="ProvisionesEste" type="StaticBody2D" parent="Escenario"]
+position = Vector2(2618, 2373)
 collision_layer = 2
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Escenario/Obstaculo_01"]
+[node name="Sprite2D" type="Sprite2D" parent="Escenario/ProvisionesEste"]
 texture = SubResource("atlas_crate")
 scale = Vector2(0.5, 0.5)
 
-[node name="Colision1" type="CollisionShape2D" parent="Escenario/Obstaculo_01"]
+[node name="Colision1" type="CollisionShape2D" parent="Escenario/ProvisionesEste"]
 position = Vector2(0, -6)
 shape = SubResource("shape_7")
 
-[node name="Obstaculo_02" type="StaticBody2D" parent="Escenario"]
-position = Vector2(535, 680)
+[node name="HuevosDesayuno" type="StaticBody2D" parent="Escenario"]
+position = Vector2(2618, 2563)
 collision_layer = 16
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Escenario/Obstaculo_02"]
+[node name="Sprite2D" type="Sprite2D" parent="Escenario/HuevosDesayuno"]
 texture = SubResource("atlas_eggs")
 scale = Vector2(0.47, 0.47)
 
-[node name="Colision1" type="CollisionShape2D" parent="Escenario/Obstaculo_02"]
+[node name="Colision1" type="CollisionShape2D" parent="Escenario/HuevosDesayuno"]
 position = Vector2(0, -6)
 shape = SubResource("shape_8")
 
-[node name="Obstaculo_03" type="StaticBody2D" parent="Escenario"]
-position = Vector2(1025, 690)
-collision_layer = 16
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="Escenario/Obstaculo_03"]
-texture = SubResource("atlas_eggs")
-scale = Vector2(0.47, 0.47)
-
-[node name="Colision1" type="CollisionShape2D" parent="Escenario/Obstaculo_03"]
-position = Vector2(0, -6)
-shape = SubResource("shape_9")
-
-[node name="Obstaculo_04" type="StaticBody2D" parent="Escenario"]
-position = Vector2(260, 865)
+[node name="CajasCampamento" type="StaticBody2D" parent="Escenario"]
+position = Vector2(887, 3835)
 collision_layer = 2
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Escenario/Obstaculo_04"]
+[node name="Sprite2D" type="Sprite2D" parent="Escenario/CajasCampamento"]
 texture = SubResource("atlas_crate")
 scale = Vector2(0.5, 0.5)
 
-[node name="Colision1" type="CollisionShape2D" parent="Escenario/Obstaculo_04"]
+[node name="Colision1" type="CollisionShape2D" parent="Escenario/CajasCampamento"]
 position = Vector2(0, -6)
 shape = SubResource("shape_10")
 
-[node name="Obstaculo_05" type="StaticBody2D" parent="Escenario"]
-position = Vector2(1280, 840)
+[node name="ProvisionesNorte" type="StaticBody2D" parent="Escenario"]
+position = Vector2(1124, 986)
 collision_layer = 2
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Escenario/Obstaculo_05"]
+[node name="Sprite2D" type="Sprite2D" parent="Escenario/ProvisionesNorte"]
 texture = SubResource("atlas_crate")
 scale = Vector2(0.5, 0.5)
 
-[node name="Colision1" type="CollisionShape2D" parent="Escenario/Obstaculo_05"]
+[node name="Colision1" type="CollisionShape2D" parent="Escenario/ProvisionesNorte"]
 position = Vector2(0, -6)
 shape = SubResource("shape_11")
 
-[node name="Obstaculo_06" type="StaticBody2D" parent="Escenario"]
-position = Vector2(290, 1110)
+[node name="BancoFogata" type="StaticBody2D" parent="Escenario"]
+position = Vector2(1010, 2526)
 collision_layer = 2
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Escenario/Obstaculo_06"]
+[node name="Sprite2D" type="Sprite2D" parent="Escenario/BancoFogata"]
 texture = SubResource("atlas_table")
 scale = Vector2(0.68, 0.68)
 
-[node name="Colision1" type="CollisionShape2D" parent="Escenario/Obstaculo_06"]
+[node name="Colision1" type="CollisionShape2D" parent="Escenario/BancoFogata"]
 position = Vector2(0, -38)
 shape = SubResource("shape_12")
 
-[node name="Colision2" type="CollisionShape2D" parent="Escenario/Obstaculo_06"]
+[node name="Colision2" type="CollisionShape2D" parent="Escenario/BancoFogata"]
 position = Vector2(-112, 45)
 shape = SubResource("shape_13")
 
-[node name="Colision3" type="CollisionShape2D" parent="Escenario/Obstaculo_06"]
+[node name="Colision3" type="CollisionShape2D" parent="Escenario/BancoFogata"]
 position = Vector2(112, 45)
 shape = SubResource("shape_14")
 
-[node name="Obstaculo_07" type="StaticBody2D" parent="Escenario"]
-position = Vector2(1235, 1100)
+[node name="MesaDesayuno" type="StaticBody2D" parent="Escenario"]
+position = Vector2(2618, 2793)
 collision_layer = 2
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Escenario/Obstaculo_07"]
+[node name="Sprite2D" type="Sprite2D" parent="Escenario/MesaDesayuno"]
+z_index = 22
 texture = SubResource("atlas_table")
 scale = Vector2(0.68, 0.68)
 
-[node name="Colision1" type="CollisionShape2D" parent="Escenario/Obstaculo_07"]
+[node name="Colision1" type="CollisionShape2D" parent="Escenario/MesaDesayuno"]
 position = Vector2(0, -38)
 shape = SubResource("shape_15")
 
-[node name="Colision2" type="CollisionShape2D" parent="Escenario/Obstaculo_07"]
+[node name="Colision2" type="CollisionShape2D" parent="Escenario/MesaDesayuno"]
 position = Vector2(-112, 45)
 shape = SubResource("shape_16")
 
-[node name="Colision3" type="CollisionShape2D" parent="Escenario/Obstaculo_07"]
+[node name="Colision3" type="CollisionShape2D" parent="Escenario/MesaDesayuno"]
 position = Vector2(112, 45)
 shape = SubResource("shape_17")
 
-[node name="Obstaculo_08" type="StaticBody2D" parent="Escenario"]
-position = Vector2(325, 1325)
+[node name="CajasLeñaReserva" type="StaticBody2D" parent="Escenario"]
+position = Vector2(971, 2996)
 collision_layer = 2
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Escenario/Obstaculo_08"]
-texture = SubResource("atlas_crate")
-scale = Vector2(0.5, 0.5)
+[node name="Sprite2D" type="Sprite2D" parent="Escenario/CajasLeñaReserva"]
+material = SubResource("material_prop_nuevo")
+texture = SubResource("atlas_prop_nuevo")
+scale = Vector2(0.31, 0.31)
 
-[node name="Colision1" type="CollisionShape2D" parent="Escenario/Obstaculo_08"]
+[node name="Colision1" type="CollisionShape2D" parent="Escenario/CajasLeñaReserva"]
 position = Vector2(0, -6)
-shape = SubResource("shape_18")
+shape = SubResource("colision_prop_nuevo")
 
-[node name="Obstaculo_09" type="StaticBody2D" parent="Escenario"]
-position = Vector2(1260, 1360)
+[node name="MesaCampamento" type="StaticBody2D" parent="Escenario"]
+position = Vector2(962, 3985)
 collision_layer = 2
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Escenario/Obstaculo_09"]
-texture = SubResource("atlas_crate")
-scale = Vector2(0.5, 0.5)
-
-[node name="Colision1" type="CollisionShape2D" parent="Escenario/Obstaculo_09"]
-position = Vector2(0, -6)
-shape = SubResource("shape_19")
-
-[node name="Obstaculo_10" type="StaticBody2D" parent="Escenario"]
-position = Vector2(315, 1570)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="Escenario/Obstaculo_10"]
+[node name="Sprite2D" type="Sprite2D" parent="Escenario/MesaCampamento"]
+z_index = 22
 texture = SubResource("atlas_table")
 scale = Vector2(0.68, 0.68)
 
-[node name="Colision1" type="CollisionShape2D" parent="Escenario/Obstaculo_10"]
+[node name="Colision1" type="CollisionShape2D" parent="Escenario/MesaCampamento"]
 position = Vector2(0, -38)
 shape = SubResource("shape_20")
 
-[node name="Colision2" type="CollisionShape2D" parent="Escenario/Obstaculo_10"]
+[node name="Colision2" type="CollisionShape2D" parent="Escenario/MesaCampamento"]
 position = Vector2(-112, 45)
 shape = SubResource("shape_21")
 
-[node name="Colision3" type="CollisionShape2D" parent="Escenario/Obstaculo_10"]
+[node name="Colision3" type="CollisionShape2D" parent="Escenario/MesaCampamento"]
 position = Vector2(112, 45)
 shape = SubResource("shape_22")
 
-[node name="Obstaculo_11" type="StaticBody2D" parent="Escenario"]
-position = Vector2(570, 1530)
-collision_layer = 16
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="Escenario/Obstaculo_11"]
-texture = SubResource("atlas_eggs")
-scale = Vector2(0.47, 0.47)
-
-[node name="Colision1" type="CollisionShape2D" parent="Escenario/Obstaculo_11"]
-position = Vector2(0, -6)
-shape = SubResource("shape_23")
-
-[node name="Obstaculo_12" type="StaticBody2D" parent="Escenario"]
-position = Vector2(980, 1520)
-collision_layer = 16
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="Escenario/Obstaculo_12"]
-texture = SubResource("atlas_eggs")
-scale = Vector2(0.47, 0.47)
-
-[node name="Colision1" type="CollisionShape2D" parent="Escenario/Obstaculo_12"]
-position = Vector2(0, -6)
-shape = SubResource("shape_24")
-
-[node name="Obstaculo_13" type="StaticBody2D" parent="Escenario"]
-position = Vector2(380, 1840)
+[node name="CajasEmbalajeNorte" type="StaticBody2D" parent="Escenario"]
+position = Vector2(1314, 976)
 collision_layer = 2
 collision_mask = 0
 
-[node name="Sprite2D" type="Sprite2D" parent="Escenario/Obstaculo_13"]
+[node name="Sprite2D" type="Sprite2D" parent="Escenario/CajasEmbalajeNorte"]
 texture = SubResource("atlas_crate")
 scale = Vector2(0.5, 0.5)
 
-[node name="Colision1" type="CollisionShape2D" parent="Escenario/Obstaculo_13"]
-position = Vector2(0, -6)
-shape = SubResource("shape_25")
-
-[node name="Obstaculo_14" type="StaticBody2D" parent="Escenario"]
-position = Vector2(1135, 1830)
-collision_layer = 2
-collision_mask = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="Escenario/Obstaculo_14"]
-texture = SubResource("atlas_crate")
-scale = Vector2(0.5, 0.5)
-
-[node name="Colision1" type="CollisionShape2D" parent="Escenario/Obstaculo_14"]
+[node name="Colision1" type="CollisionShape2D" parent="Escenario/CajasEmbalajeNorte"]
 position = Vector2(0, -6)
 shape = SubResource("shape_26")
 
 [node name="Fogata" type="StaticBody2D" parent="Escenario"]
-position = Vector2(765, 1050)
+position = Vector2(1734, 2400)
 collision_layer = 2
 collision_mask = 0
 
@@ -859,13 +917,21 @@ scale = Vector2(0.78, 0.78)
 position = Vector2(0, 0)
 shape = SubResource("shape_27")
 
+[node name="Calor" type="Area2D" parent="Escenario/Fogata"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("hazard")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escenario/Fogata/Calor"]
+shape = SubResource("fire_damage")
+
 [node name="ResplandorFogata" type="Polygon2D" parent="Escenario"]
-position = Vector2(765, 1050)
+position = Vector2(1734, 2400)
 color = Color(1, 0.38, 0.05, 0.22)
 polygon = PackedVector2Array(215.000000, 0.000000, 210.868835, 39.993516, 198.634099, 78.450104, 178.765967, 113.891898, 152.027958, 144.956890, 119.447600, 170.451271, 82.276938, 189.395304, 41.944419, 201.060982, 0.000000, 205.000000, -41.944419, 201.060982, -82.276938, 189.395304, -119.447600, 170.451271, -152.027958, 144.956890, -178.765967, 113.891898, -198.634099, 78.450104, -210.868835, 39.993516, -215.000000, 0.000000, -210.868835, -39.993516, -198.634099, -78.450104, -178.765967, -113.891898, -152.027958, -144.956890, -119.447600, -170.451271, -82.276938, -189.395304, -41.944419, -201.060982, -0.000000, -205.000000, 41.944419, -201.060982, 82.276938, -189.395304, 119.447600, -170.451271, 152.027958, -144.956890, 178.765967, -113.891898, 198.634099, -78.450104, 210.868835, -39.993516)
 
 [node name="Can_0" type="Area2D" parent="Escenario"]
-position = Vector2(680, 1840)
+position = Vector2(1182, 4035)
 script = ExtResource("pickup_script")
 kind = "can"
 
@@ -886,7 +952,7 @@ theme_override_font_sizes/font_size = 15
 text = "LATA"
 
 [node name="Can_1" type="Area2D" parent="Escenario"]
-position = Vector2(930, 1400)
+position = Vector2(2463, 2968)
 script = ExtResource("pickup_script")
 kind = "can"
 
@@ -907,7 +973,7 @@ theme_override_font_sizes/font_size = 15
 text = "LATA"
 
 [node name="Pan_2" type="Area2D" parent="Escenario"]
-position = Vector2(550, 850)
+position = Vector2(1085, 2646)
 script = ExtResource("pickup_script")
 kind = "pan"
 
@@ -928,7 +994,7 @@ theme_override_font_sizes/font_size = 15
 text = "CACEROLA"
 
 [node name="Butter_3" type="Area2D" parent="Escenario"]
-position = Vector2(1100, 650)
+position = Vector2(2573, 2683)
 script = ExtResource("pickup_script")
 kind = "butter"
 
@@ -949,7 +1015,7 @@ theme_override_font_sizes/font_size = 15
 text = "+25 VIDA"
 
 [node name="Clock_4" type="Area2D" parent="Escenario"]
-position = Vector2(460, 1260)
+position = Vector2(1224, 1126)
 script = ExtResource("pickup_script")
 kind = "clock"
 
@@ -969,49 +1035,119 @@ horizontal_alignment = 1
 theme_override_font_sizes/font_size = 15
 text = "+10 s"
 
-[node name="Escondite_0" type="Area2D" parent="Escenario"]
-position = Vector2(465, 1740)
+[node name="Escondite_0" type="Area2D" parent="Escenario/MesaCampamento"]
+position = Vector2(0, 70)
 collision_layer = 0
 collision_mask = 1
 script = ExtResource("hide_script")
 
-[node name="Colision" type="CollisionShape2D" parent="Escenario/Escondite_0"]
+[node name="Colision" type="CollisionShape2D" parent="Escenario/MesaCampamento/Escondite_0"]
 shape = SubResource("shape_33")
 
-[node name="Escondite_1" type="Area2D" parent="Escenario"]
-position = Vector2(1080, 1210)
+[node name="Escondite_1" type="Area2D" parent="Escenario/MesaDesayuno"]
+position = Vector2(0, 70)
 collision_layer = 0
 collision_mask = 1
 script = ExtResource("hide_script")
 
-[node name="Colision" type="CollisionShape2D" parent="Escenario/Escondite_1"]
+[node name="Colision" type="CollisionShape2D" parent="Escenario/MesaDesayuno/Escondite_1"]
 shape = SubResource("shape_34")
 
+[node name="AcopioDelSenderoSur" type="StaticBody2D" parent="Escenario"]
+position = Vector2(2370, 4250)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Escenario/AcopioDelSenderoSur"]
+material = SubResource("material_prop_nuevo")
+scale = Vector2(0.31, 0.31)
+texture = SubResource("atlas_prop_nuevo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escenario/AcopioDelSenderoSur"]
+shape = SubResource("colision_prop_nuevo")
+
+[node name="AcopioDelClaroOeste" type="StaticBody2D" parent="Escenario"]
+position = Vector2(870, 2090)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Escenario/AcopioDelClaroOeste"]
+material = SubResource("material_prop_nuevo")
+scale = Vector2(0.31, 0.31)
+texture = SubResource("atlas_prop_nuevo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Escenario/AcopioDelClaroOeste"]
+shape = SubResource("colision_prop_nuevo")
+
+[node name="LataEnElRefugio" parent="Escenario" instance=ExtResource("extra_can")]
+position = Vector2(1670, 4490)
+
+[node name="SartenSenderoNorte" parent="Escenario" instance=ExtResource("extra_pan")]
+position = Vector2(2090, 1500)
+
+[node name="LataSenderoOeste" parent="Escenario" instance=ExtResource("extra_can")]
+position = Vector2(780, 1320)
+
+[node name="MantequillaSendero" parent="Escenario" instance=ExtResource("extra_butter")]
+position = Vector2(1320, 3250)
+
+[node name="RelojDesayuno" parent="Escenario" instance=ExtResource("extra_clock")]
+position = Vector2(2840, 3120)
+
+[node name="SartenBifurcacion" parent="Escenario" instance=ExtResource("extra_pan")]
+position = Vector2(1860, 3930)
+
 [node name="RefugioInicial" type="Area2D" parent="Escenario"]
-position = Vector2(765, 1920)
+position = Vector2(1734, 4674)
 collision_layer = 0
 collision_mask = 1
 script = ExtResource("shelter_script")
+candidates = PackedVector2Array(1734, 4674, 1723, 1600, 2833, 3886)
+candidate_angles = PackedFloat32Array(0, 0, -90)
 
 [node name="Colision" type="CollisionShape2D" parent="Escenario/RefugioInicial"]
 shape = SubResource("shape_35")
 
-[node name="Cerca" type="Sprite2D" parent="Escenario/RefugioInicial"]
-position = Vector2(0, 75)
+[node name="Cerca" type="StaticBody2D" parent="Escenario/RefugioInicial"]
+position = Vector2(1, 75)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Escenario/RefugioInicial/Cerca"]
+position = Vector2(-1, 0)
 texture = SubResource("atlas_fence")
 scale = Vector2(0.48, 0.25)
 
-[node name="CajaIzquierda" type="Sprite2D" parent="Escenario/RefugioInicial"]
-position = Vector2(-100, 23)
+[node name="Colision" type="CollisionShape2D" parent="Escenario/RefugioInicial/Cerca"]
+shape = SubResource("refugio_cerca")
+
+[node name="CajaIzquierda" type="StaticBody2D" parent="Escenario/RefugioInicial"]
+position = Vector2(-100, 27)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Escenario/RefugioInicial/CajaIzquierda"]
+position = Vector2(0, -4)
 texture = SubResource("atlas_crate")
 scale = Vector2(0.3, 0.3)
 z_index = 2
 
-[node name="CajaDerecha" type="Sprite2D" parent="Escenario/RefugioInicial"]
-position = Vector2(100, 23)
+[node name="Colision" type="CollisionShape2D" parent="Escenario/RefugioInicial/CajaIzquierda"]
+shape = SubResource("refugio_caja")
+
+[node name="CajaDerecha" type="StaticBody2D" parent="Escenario/RefugioInicial"]
+position = Vector2(100, 27)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Escenario/RefugioInicial/CajaDerecha"]
+position = Vector2(0, -4)
 texture = SubResource("atlas_crate")
 scale = Vector2(0.3, 0.3)
 z_index = 2
+
+[node name="Colision" type="CollisionShape2D" parent="Escenario/RefugioInicial/CajaDerecha"]
+shape = SubResource("refugio_caja")
 
 [node name="Etiqueta" type="Label" parent="Escenario/RefugioInicial"]
 offset_left = -66.0
@@ -1022,7 +1158,7 @@ text = "REFUGIO"
 theme_override_font_sizes/font_size = 17
 
 [node name="Tlacua_0" type="CharacterBody2D" parent="."]
-position = Vector2(765, 1580)
+position = Vector2(1734, 4334)
 collision_layer = 4
 collision_mask = 18
 script = ExtResource("tlacua_0_1")
@@ -1030,12 +1166,13 @@ script = ExtResource("tlacua_0_1")
 
 [node name="Sombra" type="Polygon2D" parent="Tlacua_0"]
 color = Color(0.1, 0.07, 0.055, 0.36)
-polygon = PackedVector2Array(-35, 37, 35, 37, 29, 46, -29, 46)
+polygon = PackedVector2Array(-112, 42, -94, 31, -57, 25, 0, 23, 57, 25, 94, 31, 112, 42, 94, 56, 57, 64, 0, 68, -57, 64, -94, 56)
 
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Tlacua_0"]
 sprite_frames = SubResource("tlacua_0_preview_frames")
-scale = Vector2(0.3, 0.3)
+position = Vector2(0, -126)
+scale = Vector2(1.2, 1.2)
 
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tlacua_0"]
@@ -1046,51 +1183,22 @@ shape = SubResource("tlacua_0_body_shape")
 [node name="Nombre" type="Label" parent="Tlacua_0"]
 z_index = 10
 offset_left = -82.0
-offset_top = -139.0
+offset_top = -212.0
 offset_right = 82.0
-offset_bottom = -116.0
+offset_bottom = -184.0
 mouse_filter = 2
-theme_override_font_sizes/font_size = 16
+theme_override_colors/font_outline_color = Color(0.10, 0.065, 0.05, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 text = "TLACUA"
 
 
-[node name="VidaBarra" type="ProgressBar" parent="Tlacua_0"]
+[node name="VidaBarra" type="Control" parent="Tlacua_0"]
 z_index = 10
-offset_left = -82.0
-offset_top = -113.0
-offset_right = 82.0
-offset_bottom = -95.0
+offset_left = -76.0
+offset_top = -181.0
+offset_right = 76.0
+offset_bottom = -124.0
 mouse_filter = 2
-theme_override_styles/background = SubResource("tlacua_0_health_background")
-theme_override_styles/fill = SubResource("tlacua_0_health_fill")
-max_value = 400.0
-value = 400.0
-show_percentage = false
-
-
-[node name="Marca1" type="ColorRect" parent="Tlacua_0/VidaBarra"]
-offset_left = 40.0
-offset_top = 3.0
-offset_right = 42.0
-offset_bottom = 15.0
-mouse_filter = 2
-color = Color(0.12, 0.09, 0.1, 0.62)
-
-
-[node name="Marca2" type="ColorRect" parent="Tlacua_0/VidaBarra"]
-offset_left = 81.0
-offset_top = 3.0
-offset_right = 83.0
-offset_bottom = 15.0
-mouse_filter = 2
-color = Color(0.12, 0.09, 0.1, 0.62)
-
-
-[node name="Marca3" type="ColorRect" parent="Tlacua_0/VidaBarra"]
-offset_left = 122.0
-offset_top = 3.0
-offset_right = 124.0
-offset_bottom = 15.0
-mouse_filter = 2
-color = Color(0.12, 0.09, 0.1, 0.62)
+script = ExtResource("enemy_bars")

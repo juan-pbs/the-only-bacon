@@ -1,12 +1,18 @@
 extends Node2D
 
+const ENEMY_REGENERATION_RATES := {2: 5.0, 3: 8.0}
+
 const PICKUP_SCRIPT := preload("res://scripts/recogible.gd")
 const OIL_SCRIPT := preload("res://scripts/charco_aceite.gd")
+const HIDE_ZONE_SCRIPT := preload("res://scripts/zona_escondite.gd")
+const ENEMY_ROUTES := preload("res://scripts/rutas_enemigos.gd")
+const TUTORIAL := preload("res://assets/menu/tutorial.tscn")
+const HUD_THEME := preload("res://assets/menu/tema_menu.tres")
 const SHELTER_ATLAS := preload("res://assets/sprites/objetos-escenario.png")
 const SHELTER_CRATE := Rect2(45, 80, 350, 370)
 const SHELTER_FENCE := Rect2(1320, 520, 435, 350)
 
-var remaining := 120.0
+var remaining := 60.0
 var finished := false
 var won := false
 var paused := false
@@ -26,6 +32,10 @@ var intro_panel: ColorRect
 
 
 func _ready() -> void:
+	$Salida.prepare()
+	_prepare_enemies()
+	player.aim_hit_chance = 0.70 if _level_number() == 3 else 0.50
+	get_node("/root/Musica").poner_tema(_level_number())
 	player.health_changed.connect(_update_health)
 	player.inventory_changed.connect(_update_inventory)
 	player.time_bonus_requested.connect(_add_time)
@@ -52,13 +62,42 @@ func _ready() -> void:
 		_show_notice("Tlacua: Esta vez no se nos escapa.")
 
 
+func _prepare_enemies() -> void:
+	var shelter := $Escenario/RefugioInicial
+	var routes: RefCounted
+	var map_size := Vector2($Pisos.columns, $Pisos.rows) * 102.0
+	for child in get_children():
+		if child is not CharacterBody2D or child == player:
+			continue
+		var enemy := child as CharacterBody2D
+		if routes == null:
+			routes = ENEMY_ROUTES.new(self, map_size, enemy.hitbox.position)
+		enemy.target = player
+		enemy.configure_level(_level_number())
+		enemy.defeated_in_combat.connect(_check_enemy_victory)
+		enemy.regeneration_rate = ENEMY_REGENERATION_RATES.get(_level_number(), 0.0)
+		enemy.routes = routes
+		var patrol_offset: Vector2
+		if enemy.kind == "cuache":
+			enemy.guard_post = $Salida.global_position
+			enemy.global_position = enemy.guard_post + $Salida.inward * 125.0
+			patrol_offset = $Salida.inward * 60.0
+		else:
+			var distance := enemy.position.distance_to(shelter.candidates[0])
+			enemy.global_position = shelter.global_position + shelter.entry_direction * distance
+			patrol_offset = -shelter.entry_direction * 50.0
+		var route: Array[Vector2] = [enemy.position, enemy.position + patrol_offset]
+		enemy.patrol_points = route
+		enemies.append(enemy)
+
+
 func _process(delta: float) -> void:
 	if paused or intro_visible or finished:
 		return
 	if notice_timer > 0.0:
 		notice_timer -= delta
 		if notice_timer <= 0.0:
-			notice_label.text = ""
+			notice_label.hide()
 	remaining = maxf(0.0, remaining - delta)
 	_update_timer()
 	if remaining <= 0.0:
@@ -79,37 +118,50 @@ func _level_number() -> int:
 
 
 func _create_hud_additions() -> void:
-	var info_background := ColorRect.new()
-	info_background.position = Vector2(10, 74)
-	info_background.size = Vector2(520, 65)
-	info_background.color = Color(0.05, 0.04, 0.05, 0.7)
-	info_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	$HUD.add_child(info_background)
+	var info := PanelContainer.new()
+	info.name = "Inventario"
+	info.theme = HUD_THEME
+	info.theme_type_variation = &"HUDChip"
+	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	info.position = Vector2(16, 84)
+	info.minimum_size_changed.connect(info.reset_size)
+	$HUD.add_child(info)
+	$HUD.move_child(info, 1)
+	var fields := VBoxContainer.new()
+	fields.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fields.add_theme_constant_override("separation", 3)
+	info.add_child(fields)
 	inventory_label = Label.new()
-	inventory_label.position = Vector2(18, 78)
-	inventory_label.add_theme_font_size_override("font_size", 19)
-	inventory_label.add_theme_color_override("font_color", Color(1.0, 0.94, 0.72))
-	$HUD.add_child(inventory_label)
+	inventory_label.theme_type_variation = &"HUDDetail"
+	fields.add_child(inventory_label)
 	notice_label = Label.new()
-	notice_label.position = Vector2(18, 108)
-	notice_label.add_theme_font_size_override("font_size", 18)
-	notice_label.add_theme_color_override("font_color", Color(1.0, 0.9, 0.6))
-	$HUD.add_child(notice_label)
+	notice_label.theme_type_variation = &"HUDNotice"
+	notice_label.hide()
+	fields.add_child(notice_label)
+
+	var goal := PanelContainer.new()
+	goal.name = "Objetivo"
+	goal.theme = HUD_THEME
+	goal.theme_type_variation = &"HUDChip"
+	goal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	$HUD.add_child(goal)
+	$HUD.move_child(goal, 2)
+	goal.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	goal.offset_left = 16.0
+	goal.offset_right = 400.0
+	goal.offset_top = -52.0
+	goal.offset_bottom = -16.0
 	var objective := Label.new()
-	objective.position = Vector2(18, 676)
-	objective.text = "Encuentra el hueco y escapa antes de que termine el tiempo"
-	objective.add_theme_font_size_override("font_size", 18)
-	objective.add_theme_color_override("font_color", Color.WHITE)
-	$HUD.add_child(objective)
-	$HUD.move_child(info_background, 1)
-	$HUD.move_child(inventory_label, 2)
-	$HUD.move_child(notice_label, 3)
-	$HUD.move_child(objective, 4)
+	objective.theme_type_variation = &"HUDDetail"
+	objective.text = "Escapa por la salida o vence a los enemigos"
+	goal.add_child(objective)
 
 
 func _update_inventory() -> void:
 	var selected := "Lata" if player.selected_weapon == "can" else "Cacerola"
-	inventory_label.text = "Latas: %d   Cacerolas: %d   Elegido: %s (Q)" % [player.cans, player.pans, selected]
+	inventory_label.text = "Latas %d   ·   Cacerolas %d   ·   %s (Q)" % [player.cans, player.pans, selected]
+	if _level_number() == 3:
+		inventory_label.text += "   Antorchas: %d (F)" % player.torches
 
 
 func _update_health(value: int) -> void:
@@ -127,6 +179,7 @@ func _add_time(seconds: float) -> void:
 
 func _show_notice(message: String) -> void:
 	notice_label.text = message
+	notice_label.show()
 	notice_timer = 2.5
 
 
@@ -145,23 +198,17 @@ func spawn_oil(at: Vector2, duration: float = 3.0) -> void:
 
 
 func spawn_hide_zone(at: Vector2, radius: float = 95.0) -> void:
-	var zone := Area2D.new()
+	var zone: Area2D = HIDE_ZONE_SCRIPT.new()
 	zone.name = "Escondite"
-	zone.add_to_group("hide_zones")
 	zone.position = at
 	zone.collision_layer = 0
 	zone.collision_mask = 1
 	var shape := CollisionShape2D.new()
+	shape.name = "Colision"
 	var circle := CircleShape2D.new()
 	circle.radius = radius
 	shape.shape = circle
 	zone.add_child(shape)
-	zone.body_entered.connect(func(body: Node2D) -> void:
-		if body == player: player.enter_hide_zone()
-	)
-	zone.body_exited.connect(func(body: Node2D) -> void:
-		if body == player: player.exit_hide_zone()
-	)
 	$Escenario.add_child(zone)
 
 
@@ -221,8 +268,8 @@ func _set_action_enabled(value: bool) -> void:
 		enemy.set_process(value)
 	for projectile in get_tree().get_nodes_in_group("projectiles"):
 		projectile.set_physics_process(value)
-	for pool in get_tree().get_nodes_in_group("timed_world"):
-		pool.set_process(value)
+	for timed_node in get_tree().get_nodes_in_group("timed_world"):
+		timed_node.set_process(value)
 
 
 func _toggle_pause() -> void:
@@ -247,11 +294,17 @@ func _on_exit_entered(body: Node2D) -> void:
 		_finish(true, message)
 
 
+func _check_enemy_victory() -> void:
+	if player.health > 0 and enemies.all(func(enemy: CharacterBody2D) -> bool: return enemy.defeated):
+		_finish(true, "¡Enemigos vencidos!" if enemies.size() > 1 else "¡Tlacua vencido!")
+
+
 func _finish(success: bool, message: String) -> void:
 	if finished:
 		return
 	finished = true
 	won = success
+	get_node("/root/Musica").reproducir_resultado(success)
 	_set_action_enabled(false)
 	$HUD/Resultado/Caja/Mensaje.text = message
 	_result_button().text = "Siguiente nivel" if success and _level_number() < 3 else ("Ver final" if success else "Reintentar")
@@ -284,30 +337,10 @@ func _go_to_menu() -> void:
 func _show_tutorial() -> void:
 	intro_visible = true
 	_set_action_enabled(false)
-	intro_panel = ColorRect.new()
-	intro_panel.color = Color(0.04, 0.04, 0.06, 0.92)
-	intro_panel.size = Vector2(960, 720)
+	intro_panel = TUTORIAL.instantiate()
 	$HUD.add_child(intro_panel)
-	var box := VBoxContainer.new()
-	box.position = Vector2(160, 130)
-	box.size = Vector2(640, 470)
-	box.add_theme_constant_override("separation", 20)
-	intro_panel.add_child(box)
-	var title := Label.new()
-	title.text = "LA FOGATA · APRENDE A ESCAPAR"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 30)
-	box.add_child(title)
-	var guide := Label.new()
-	guide.text = "WASD o flechas: moverse · Shift: correr\nEspacio o J: lanzar objeto recogido · Q: cambiar objeto\nK: saltar obstáculos bajos y aceite · L: esquivar\nH: esconderse en zonas oscuras\nRecoge latas y cacerolas; mantequilla cura y reloj añade tiempo.\nEscapa por el hueco antes de perder toda la vida o el tiempo."
-	guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	guide.add_theme_font_size_override("font_size", 22)
-	box.add_child(guide)
-	var start := Button.new()
-	start.text = "Empezar"
-	start.custom_minimum_size = Vector2(0, 58)
+	var start: Button = intro_panel.get_node("Caja/Empezar")
 	start.pressed.connect(_close_tutorial)
-	box.add_child(start)
 	start.grab_focus()
 
 

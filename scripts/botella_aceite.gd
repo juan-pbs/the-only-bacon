@@ -1,6 +1,7 @@
 extends Node2D
 
 const BOTTLE_TEXTURE := preload("res://assets/sprites/recogibles/botella-aceite.png")
+const SPLASH_SOUND := preload("res://assets/audio/aceite.wav")
 var destination := Vector2.ZERO
 var origin := Vector2.ZERO
 var flight := 0.0
@@ -27,4 +28,5 @@ func _process(delta: float) -> void:
 	if flight >= duration:
 		if get_parent().has_method("spawn_oil"):
 			get_parent().spawn_oil(global_position, 3.0)
+			get_node("/root/Musica").reproducir_efecto(SPLASH_SOUND)
 		queue_free()

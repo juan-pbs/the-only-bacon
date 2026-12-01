@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rejilla_vapor.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="rejilla"]
+size = Vector2(84, 60)
+
+[node name="RejillaVapor" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1")
+damage = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("rejilla")
